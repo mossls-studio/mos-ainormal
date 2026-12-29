@@ -1,0 +1,24 @@
+[package]
+name = "effectcraft-helper-mos-ainormal"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "EffectCraft external helper providing mos_AI法线 / mos_ainormal (standalone AI surface normal estimation with Metric3D ViT-Small, Depth Anything V2 3D unprojection, RNM micro-detail fusion, joint bilateral edge refinement, spherical temporal deflickering, and MatCap/diffuse previews)"
+
+[[bin]]
+name = "effectcraft-helper-mos-ainormal"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+itoa = "=1.0.18"
+memchr = "=2.8.3"
+zmij = "=1.0.23"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,100 @@
+{
+  "category": {
+    "zh": "MOS 视效",
+    "en": "MOS VFX"
+  },
+  "name": {
+    "zh": "mos_AI法线",
+    "en": "mos_ainormal"
+  },
+  "description": {
+    "zh": "独立 AI 表面法线估计插件：支持 Metric3D ViT-Small 直接法线预测、Depth Anything V2 Base/Small 3D 反投影法线推导，内置多尺度双边明暗转法线兜底、16 帧 LRU 缓存、球面向量时序去闪烁、RNM 细节增强、联合双边边缘细化、OpenGL/DirectX 格式切换及 MatCap/单灯漫反射预览。",
+    "en": "Standalone AI surface normal estimation plugin supporting Metric3D ViT-Small direct normals and Depth Anything V2 Base/Small 3D-unprojected normals, with a built-in multi-scale bilateral shading-to-normal fallback, 16-entry LRU cache, spherical temporal deflickering, Reoriented Normal Mapping micro-detail fusion, joint bilateral edge refinement, OpenGL/DirectX convention switching, and MatCap/diffuse previews."
+  },
+  "groups": {
+    "AI 引擎": { "zh": "AI 引擎", "en": "AI Engine" },
+    "时序稳定": { "zh": "时序稳定", "en": "Temporal Stability" },
+    "法线调校": { "zh": "法线调校", "en": "Normal Tuning" },
+    "坐标格式": { "zh": "坐标格式", "en": "Coordinate Format" },
+    "输出": { "zh": "输出", "en": "Output" }
+  },
+  "params": {
+    "backend": {
+      "name": { "zh": "法线后端", "en": "Normal Backend" },
+      "options": {
+        "zh": [
+          "AI 法线 (Metric3D)",
+          "AI 深度推导 (Depth V2 Base)",
+          "AI 深度推导 (Depth V2 Small)",
+          "内置快速 (无 AI)"
+        ],
+        "en": [
+          "AI Normal (Metric3D)",
+          "AI Depth-to-Normal (Depth V2 Base)",
+          "AI Depth-to-Normal (Depth V2 Small)",
+          "Built-in Fast (No AI)"
+        ]
+      }
+    },
+    "model_path": {
+      "name": { "zh": "ONNX 模型路径 (留空自动用内置)", "en": "ONNX Model Path (empty = built-in)" }
+    },
+    "deflicker_enable": {
+      "name": { "zh": "启用去闪烁", "en": "Enable Deflicker" }
+    },
+    "temporal_window": {
+      "name": { "zh": "时间窗口 (帧)", "en": "Temporal Window (frames)" }
+    },
+    "deflicker_strength": {
+      "name": { "zh": "去闪烁强度 %", "en": "Deflicker Strength %" }
+    },
+    "motion_threshold": {
+      "name": { "zh": "运动保护阈值", "en": "Motion Threshold" }
+    },
+    "normal_strength": {
+      "name": { "zh": "法线强度", "en": "Normal Strength" }
+    },
+    "detail_enhance": {
+      "name": { "zh": "细节增强 (RNM) %", "en": "Detail Enhance (RNM) %" }
+    },
+    "edge_refine": {
+      "name": { "zh": "边缘细化 %", "en": "Edge Refine %" }
+    },
+    "smooth_px": {
+      "name": { "zh": "平滑 px", "en": "Smooth px" }
+    },
+    "convention": {
+      "name": { "zh": "法线格式", "en": "Convention" },
+      "options": {
+        "zh": ["OpenGL (Y+ 向上)", "DirectX (Y- 向下)"],
+        "en": ["OpenGL (Y+ Up)", "DirectX (Y- Down)"]
+      }
+    },
+    "flip_x": {
+      "name": { "zh": "翻转 X", "en": "Flip X" }
+    },
+    "flip_y": {
+      "name": { "zh": "翻转 Y", "en": "Flip Y" }
+    },
+    "z_range": {
+      "name": { "zh": "Z 通道范围", "en": "Z Channel Range" },
+      "options": {
+        "zh": ["标准切线 (0.5..1.0)", "全范围 (0.0..1.0)"],
+        "en": ["Standard Tangent (0.5..1.0)", "Full Range (0.0..1.0)"]
+      }
+    },
+    "output_mode": {
+      "name": { "zh": "输出模式", "en": "Output Mode" },
+      "options": {
+        "zh": ["法线贴图 (RGB)", "MatCap 3D 预览", "单灯漫反射预览", "XYZ 通道检查"],
+        "en": ["Normal Map (RGB)", "MatCap 3D Preview", "Single-Light Diffuse Preview", "XYZ Channel Check"]
+      }
+    },
+    "preserve_alpha": {
+      "name": { "zh": "保留 Alpha", "en": "Preserve Alpha" }
+    },
+    "mix": {
+      "name": { "zh": "混合 %", "en": "Mix %" }
+    }
+  }
+}
